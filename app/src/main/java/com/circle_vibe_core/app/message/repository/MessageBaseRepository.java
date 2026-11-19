@@ -2,7 +2,10 @@ package com.circle_vibe_core.app.message.repository;
 
 import org.springframework.stereotype.Repository;
 
+import com.circle_vibe_core.app.message.dto.MessageReferenceMetaInputDto;
 import com.circle_vibe_core.app.message.entity.Message;
+import com.circle_vibe_core.app.message.entity.MessageReferenceMeta;
+import com.circle_vibe_core.app.message.enums.MessageStatus;
 
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
@@ -41,5 +44,26 @@ public class MessageBaseRepository {
 	@Transactional
 	public Message update(Message message) {
 		return this.entityManager.merge(message);
+	}
+
+	@Transactional
+	public int updateStatus(Long id, MessageStatus status) {
+		return this.entityManager.createQuery("""
+					UPDATE messages SET status = :updatedStatus
+				""").setParameter("updatedStatus", status).executeUpdate();
+	}
+
+	@Transactional
+	public int updateMeta(Long id, MessageReferenceMetaInputDto inputDto) {
+		return this.entityManager.createQuery("""
+				    UPDATE Message m
+				    SET m.referenceMeta.threadId = :threadId,
+				        m.referenceMeta.childThreadId = :childThreadId
+				    WHERE m.id = :id
+				""")
+				.setParameter("id", id)
+				.setParameter("threadId", inputDto.threadId)
+				.setParameter("childThreadId", inputDto.childThreadId)
+				.executeUpdate();
 	}
 }

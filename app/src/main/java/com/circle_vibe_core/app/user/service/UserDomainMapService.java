@@ -8,6 +8,7 @@ import com.circle_vibe_core.app.user.dto.UserLocationOutputDto;
 import com.circle_vibe_core.app.user.dto.UserOutputDto;
 import com.circle_vibe_core.app.user.dto.UserPrivacySettingsOutputDto;
 import com.circle_vibe_core.app.user.dto.UserRolesOutputDto;
+import com.circle_vibe_core.app.user.dto.UserShortOutputDto;
 import com.circle_vibe_core.app.user.dto.UserStatusesOutputDto;
 import com.circle_vibe_core.app.user.entity.User;
 import com.circle_vibe_core.app.user.entity.UserAvatar;
@@ -66,5 +67,30 @@ public class UserDomainMapService {
 
 	private UserStatusesOutputDto getUserStatusesOutputDto(UserStatuses userStatuses) {
 		return new UserStatusesOutputDto(userStatuses.getId(), userStatuses.getChatStatus(), userStatuses.getStatus(), userStatuses.getAccountStatus());
+	}
+
+	public UserShortOutputDto toShortUser(User user) {
+		UserShortOutputDto outputDto = new UserShortOutputDto();
+		boolean isPersonalInformationAllowed = user.getPrivacySettings().getIsHiddenContactInfo() || user.getPrivacySettings().getIsHiddenContactInfo();
+
+		outputDto.setId(user.getId());
+		outputDto.setName(user.getName());
+
+		UserRolesOutputDto userRoles = this.getUserRoles(user.getUserRoles());
+		UserStatusesOutputDto userStatuses = this.getUserStatusesOutputDto(user.getUserStatuses());
+		UserAvatarOutputDto userAvatar = this.getUserAvatarOutputDto(user.getAvatar());
+		UserLocationOutputDto userLocation = this.getUserLocationOutputDto(user.getLocation());
+		
+		outputDto.setLocation(userLocation);
+		outputDto.setUserStatuses(userStatuses);
+		outputDto.setAvatar(userAvatar);
+		
+		if (isPersonalInformationAllowed) {
+			UserContactsOutputDto userContacts = this.getUserContactsOutputDto(user.getContacts());
+			outputDto.setUserContacts(userContacts);
+			outputDto.setUserRole(userRoles);
+		}
+
+		return outputDto;
 	}
 }

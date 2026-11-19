@@ -4,25 +4,17 @@ import com.circle_vibe_core.app.chatParticipant.dto.ChatParticipantCreateInputDt
 import com.circle_vibe_core.app.chatParticipant.dto.ChatParticipantUpdateInputDto;
 import com.circle_vibe_core.app.chatParticipant.entity.ChatParticipant;
 import com.circle_vibe_core.app.chatParticipant.repository.ChatParticipantBaseRepository;
-import com.circle_vibe_core.app.chatParticipant.repository.ChatParticipantQueryRepository;
-import com.circle_vibe_core.app.chatParticipant.repository.ChatParticipantRepository;
 
 import jakarta.transaction.Transactional;
 
 public class ChatParticipantCreateService {
-	private final ChatParticipantRepository chatParticipantRepository;
 	private final ChatParticipantBaseRepository chatParticipantBaseRepository;
-	private final ChatParticipantQueryRepository chatParticipantQueryRepository;
 	private final ChatParticipantCreateUpdatePayloadService chatParticipantCreateUpdatePayloadService;
 
 	public ChatParticipantCreateService(ChatParticipantBaseRepository chatParticipantBaseRepository,
-			ChatParticipantCreateUpdatePayloadService chatParticipantCreateUpdatePayloadService,
-			ChatParticipantQueryRepository chatParticipantQueryRepository,
-			ChatParticipantRepository chatParticipantRepository) {
+			ChatParticipantCreateUpdatePayloadService chatParticipantCreateUpdatePayloadService) {
 		this.chatParticipantBaseRepository = chatParticipantBaseRepository;
 		this.chatParticipantCreateUpdatePayloadService = chatParticipantCreateUpdatePayloadService;
-		this.chatParticipantQueryRepository = chatParticipantQueryRepository;
-		this.chatParticipantRepository = chatParticipantRepository;
 	}
 
 	@Transactional()
@@ -39,10 +31,5 @@ public class ChatParticipantCreateService {
 	@Transactional()
 	public int delete(Long id) {
 		return this.chatParticipantBaseRepository.deleteById(id);
-	}
-
-	@Transactional()
-	public ChatParticipant get(Long id) {
-		return this.chatParticipantRepository.getReferenceById(id);
 	}
 }

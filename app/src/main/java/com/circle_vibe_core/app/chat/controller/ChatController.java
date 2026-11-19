@@ -4,6 +4,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.circle_vibe_core.app.chat.dto.ChatInputDto;
+import com.circle_vibe_core.app.chat.dto.ChatOutputDto;
 import com.circle_vibe_core.app.chat.entity.Chat;
 import com.circle_vibe_core.app.chat.params.ChatFilterParams;
 import com.circle_vibe_core.app.chat.service.ChatBaseService;
@@ -85,7 +86,7 @@ public class ChatController {
 			@ApiResponse(responseCode = "400", description = "Incorrect payload")
 	})
 	@GetMapping("/list")
-	public List<Chat> getChats(@ParameterObject @ModelAttribute ChatFilterParams filters) {
+	public List<ChatOutputDto> getChats(@ParameterObject @ModelAttribute ChatFilterParams filters) {
 		return this.chatQueryService.getAll(filters);
 	}
 
@@ -95,7 +96,7 @@ public class ChatController {
 			@ApiResponse(responseCode = "400", description = "Incorrect payload")
 	})
 	@GetMapping("/paginated")
-	public Page<Chat> getPaginatedChats(@ParameterObject @ModelAttribute ChatFilterParams filters,
+	public Page<ChatOutputDto> getPaginatedChats(@ParameterObject @ModelAttribute ChatFilterParams filters,
 			@ParameterObject @ModelAttribute PaginationParamsDto paginationDto) {
 		return this.chatQueryService.getAllPaginated(paginationDto, filters);
 	}

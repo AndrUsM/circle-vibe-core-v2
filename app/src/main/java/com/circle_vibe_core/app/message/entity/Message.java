@@ -5,6 +5,7 @@ import java.util.List;
 
 import com.circle_vibe_core.app.message.enums.MessageStatus;
 
+import jakarta.annotation.Nullable;
 import jakarta.persistence.Embedded;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -29,9 +30,13 @@ public class Message {
 	private long id;
 
 	@NotBlank
+    public String content;
+
+	@NotBlank
 	private MessageStatus status;
 
 	@NotBlank
+	@Nullable
 	private Long uploadingProgress;
 
 	@Embedded

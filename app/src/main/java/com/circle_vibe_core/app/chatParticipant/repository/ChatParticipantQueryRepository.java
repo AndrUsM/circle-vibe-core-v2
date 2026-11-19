@@ -17,6 +17,7 @@ import jakarta.persistence.PersistenceContext;
 import jakarta.persistence.TypedQuery;
 import jakarta.persistence.criteria.CriteriaBuilder;
 import jakarta.persistence.criteria.CriteriaQuery;
+import jakarta.persistence.criteria.JoinType;
 import jakarta.persistence.criteria.Predicate;
 import jakarta.persistence.criteria.Root;
 
@@ -38,6 +39,7 @@ public class ChatParticipantQueryRepository {
 		Root<ChatParticipant> participant = query.from(ChatParticipant.class);
 
 		query.select(builder.count(participant));
+		participant.fetch("user", JoinType.LEFT);
 
 		List<Predicate> predicates = this.filterPredicates.buildFilterPredicates(builder, participant, params);
 
@@ -58,6 +60,8 @@ public class ChatParticipantQueryRepository {
 		Root<ChatParticipant> participant = query.from(ChatParticipant.class);
 		List<Predicate> predicates = this.filterPredicates.buildFilterPredicates(builder, participant, params);
 
+		participant.fetch("user", JoinType.LEFT);
+
 		if (!predicates.isEmpty()) {
 			query.where(predicates);
 
@@ -74,6 +78,8 @@ public class ChatParticipantQueryRepository {
 		Root<ChatParticipant> participant = query.from(ChatParticipant.class);
 		List<Predicate> predicates = this.filterPredicates.buildFilterPredicates(builder, participant, params);
 		Long total = this.count(params);
+
+		participant.fetch("user", JoinType.LEFT);
 
 		Pageable pageable = this.pageableFactory.create(
 				paginationDto.page(),
